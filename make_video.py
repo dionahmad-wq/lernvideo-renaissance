@@ -4,6 +4,12 @@
 Aufruf: python3 make_video.py --voice de_DE-thorsten-high.onnx --images bilder/
 """
 import argparse, math, os, re, subprocess, sys, wave
+
+# Wiederverwendbarer Modus für neue Videos: python3 make_video.py <ordner mit skript.md und bilder/>
+# (siehe lernvideo/engine.py). Ohne Ordner-Argument wird wie bisher das Renaissance-Video gebaut.
+if len(sys.argv) > 1 and os.path.isfile(os.path.join(sys.argv[1], "skript.md")):
+    from lernvideo.engine import main as _lernvideo_main
+    sys.exit(_lernvideo_main(sys.argv[1:]))
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops, ImageOps
 
